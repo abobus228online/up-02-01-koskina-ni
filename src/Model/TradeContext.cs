@@ -38,8 +38,8 @@ public sealed class TradeContext : DbContext
     {
         var provider = new SqlConnectionStringBuilder
         {
-            DataSource = Environment.GetEnvironmentVariable("UP0201_SQL_SERVER") ?? @"(localdb)\Koskina02",
-            InitialCatalog = "Koskina02_" + Variant.Key + Environment.GetEnvironmentVariable("UP0201_DB_SUFFIX"),
+            DataSource = Environment.GetEnvironmentVariable("UP0201_SQL_SERVER") ?? @"(localdb)\UP0201",
+            InitialCatalog = "UP0201_" + Variant.Key + Environment.GetEnvironmentVariable("UP0201_DB_SUFFIX"),
             IntegratedSecurity = true,
             TrustServerCertificate = true,
             ConnectTimeout = 5
