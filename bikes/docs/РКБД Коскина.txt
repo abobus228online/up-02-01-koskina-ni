@@ -1,0 +1,19 @@
+﻿SQL_Server_version
+------------------
+15.0.4382.1
+Processed 512 pages for database 'Koskina02_bikes', file 'Koskina02_bikes' on file 1.
+Processed 2 pages for database 'Koskina02_bikes', file 'Koskina02_bikes_log' on file 1.
+BACKUP DATABASE successfully processed 514 pages in 0.086 seconds (46.647 MB/sec).
+The backup set on file 1 is valid.
+Processed 512 pages for database 'Koskina02_bikes_recovery_d0beada9', file 'Koskina02_bikes' on file 1.
+Processed 2 pages for database 'Koskina02_bikes_recovery_d0beada9', file 'Koskina02_bikes_log' on file 1.
+RESTORE DATABASE successfully processed 514 pages in 0.143 seconds (28.053 MB/sec).
+Changed database context to 'Koskina02_bikes_recovery_d0beada9'.
+Restored_database Trusted_foreign_keys
+----------------- --------------------
+Koskina02_bikes_recovery_d0beada9 10
+Products Users Orders OrderItems PickupPoints
+-------- ----- ------ ---------- ------------
+10 10 10 20 36
+PASS: DBCC CHECKDB and bidirectional EXCEPT for all 11 restored tables.
+Changed database context to 'master'.
