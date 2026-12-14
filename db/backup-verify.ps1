@@ -1,8 +1,8 @@
-﻿param([string]$Server = '(localdb)\Koskina02')
+﻿param([string]$Server = '(localdb)\UP0201')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $env:SQLCMDPASSWORD = $null
-$database = 'Koskina02_bikes'
+$database = 'UP0201_bikes'
 $recovered = $database + '_recovery_' + [guid]::NewGuid().ToString('N').Substring(0,8)
 $folder = Join-Path $root 'bikes/docs'
 $backup = (Join-Path $folder 'user.bak').Replace("'","''")

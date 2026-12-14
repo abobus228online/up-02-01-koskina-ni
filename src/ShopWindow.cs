@@ -227,9 +227,8 @@ internal sealed class ShopWindow : Window
             _ => rows
         };
         catalog.Items.Clear();
-        var visible = rows.ToList();
-        foreach (var product in visible) catalog.Items.Add(ProductCard(product));
-        count.Text = catalog.Items.Count == 0 ? "Товары не найдены" : $"Показано товаров: {visible.Count} из {products.Count}     В наличии: {visible.Count(p => p.Stock > 0)}     Со скидкой: {visible.Count(p => p.Discount > 0)}";
+        foreach (var product in rows) catalog.Items.Add(ProductCard(product));
+        count.Text = catalog.Items.Count == 0 ? "Товары не найдены" : $"Товаров в списке: {catalog.Items.Count}";
     }
 
     private static ListBoxItem ProductCard(Product product)

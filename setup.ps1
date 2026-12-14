@@ -1,19 +1,19 @@
 param(
     [ValidateSet('bikes','toys','materials','all')]
     [string]$Variant = 'all',
-    [string]$Server = '(localdb)\Koskina02',
+    [string]$Server = '(localdb)\UP0201',
     [string]$DatabaseSuffix = ''
 )
 $ErrorActionPreference = 'Stop'
 if ($DatabaseSuffix -notmatch '^[A-Za-z0-9_]{0,32}$') { throw 'Use letters, digits and underscores for DatabaseSuffix.' }
-if ($Server -eq '(localdb)\Koskina02') {
-    if (-not ((& sqllocaldb info) -contains 'Koskina02')) { & sqllocaldb create Koskina02 }
-    & sqllocaldb start Koskina02
-    if ($LASTEXITCODE) { throw 'Could not start LocalDB Koskina02.' }
+if ($Server -eq '(localdb)\UP0201') {
+    if (-not ((& sqllocaldb info) -contains 'UP0201')) { & sqllocaldb create UP0201 }
+    & sqllocaldb start UP0201
+    if ($LASTEXITCODE) { throw 'Could not start LocalDB UP0201.' }
 }
 $variants = if ($Variant -eq 'all') { 'bikes','toys','materials' } else { $Variant }
 foreach ($key in $variants) {
-    $database = 'Koskina02_' + $key + $DatabaseSuffix
+    $database = 'UP0201_' + $key + $DatabaseSuffix
     $create = "IF DB_ID(N'$database') IS NULL CREATE DATABASE [$database];"
     & sqlcmd -S $Server -E -b -Q $create
     if ($LASTEXITCODE) { throw "Could not create $database." }
