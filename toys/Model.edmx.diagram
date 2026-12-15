@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <edmx:Diagrams><Diagram DiagramId="0537c16b49ae406d8b8b658a2d4c14c7" Name="Trade" ZoomLevel="80">
+      <EntityTypeShape EntityType="Trade.UserRole" Width="1.95" PointX="0.75" PointY="0.75" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Account" Width="1.95" PointX="0.75" PointY="2.5" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.PickupPoint" Width="1.95" PointX="0.75" PointY="5.35" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.OrderStatus" Width="1.95" PointX="0.75" PointY="7.5" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Order" Width="1.95" PointX="3.3" PointY="5" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.PurchaseLine" Width="1.95" PointX="5.9" PointY="5.7" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.CatalogProduct" Width="1.95" PointX="5.9" PointY="0.75" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Category" Width="1.95" PointX="8.6" PointY="0.75" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Manufacturer" Width="1.95" PointX="8.6" PointY="2.3" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Supplier" Width="1.95" PointX="8.6" PointY="3.85" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Unit" Width="1.95" PointX="8.6" PointY="5.4" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.City" Width="1.95" PointX="0.75" PointY="9.5" IsExpanded="true" />
+      <AssociationConnector Association="Trade.FK_PickupPoint_CityId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_Account_RoleId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_CatalogProduct_CategoryId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_CatalogProduct_ManufacturerId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_CatalogProduct_SupplierId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_CatalogProduct_UnitId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_Order_StatusId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_Order_PickupPointId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_Order_CustomerId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_PurchaseLine_OrderId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_PurchaseLine_Article" ManuallyRouted="false" />
+    </Diagram></edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

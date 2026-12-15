@@ -1,0 +1,49 @@
+﻿<#@ template language="C#" hostspecific="true" #>
+<#@ output extension=".cs" encoding="utf-8" #>
+<#@ assembly name="System.Core" #>
+<#@ assembly name="System.Xml" #>
+<#@ assembly name="System.Xml.Linq" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Xml.Linq" #>
+<#@ import namespace="System.Text" #>
+<#
+var path = Host.ResolvePath("Model.edmx");
+XNamespace edm = "http://schemas.microsoft.com/ado/2009/11/edm";
+var schema = XDocument.Load(path).Descendants(edm + "Schema").Single();
+foreach (var type in schema.Elements(edm + "EntityType"))
+{
+    var name = (string)type.Attribute("Name");
+    var code = new StringBuilder();
+    code.AppendLine("using System;");
+    code.AppendLine();
+    code.AppendLine("namespace TradePractice");
+    code.AppendLine("{");
+    code.AppendLine("    public partial class " + name);
+    code.AppendLine("    {");
+    foreach (var field in type.Elements(edm + "Property"))
+    {
+        string clr;
+        switch ((string)field.Attribute("Type"))
+        {
+            case "Int32": clr = "int"; break;
+            case "Byte": clr = "byte"; break;
+            case "Decimal": clr = "decimal"; break;
+            case "String": clr = "string"; break;
+            default: clr = (string)field.Attribute("Type"); break;
+        }
+        bool optional = (string)field.Attribute("Nullable") != "false";
+        string suffix = optional ? "?" : "";
+        string init = clr == "string" && !optional ? " = string.Empty;" : "";
+        code.AppendLine("        public " + clr + suffix + " " + field.Attribute("Name").Value + " { get; set; }" + init);
+    }
+    code.AppendLine("    }");
+    code.AppendLine("}");
+    var file = Path.Combine(Path.GetDirectoryName(path), name + ".cs");
+    if (!File.Exists(file) || File.ReadAllText(file) != code.ToString())
+        File.WriteAllText(file, code.ToString(), Encoding.UTF8);
+}
+#>
+namespace TradePractice
+{
+}

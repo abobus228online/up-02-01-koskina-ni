@@ -1,19 +1,20 @@
 ﻿SQL_Server_version
 ------------------
-15.0.4382.1
-Processed 512 pages for database 'Koskina02_bikes', file 'Koskina02_bikes' on file 1.
-Processed 2 pages for database 'Koskina02_bikes', file 'Koskina02_bikes_log' on file 1.
-BACKUP DATABASE successfully processed 514 pages in 0.086 seconds (46.647 MB/sec).
-The backup set on file 1 is valid.
-Processed 512 pages for database 'Koskina02_bikes_recovery_d0beada9', file 'Koskina02_bikes' on file 1.
-Processed 2 pages for database 'Koskina02_bikes_recovery_d0beada9', file 'Koskina02_bikes_log' on file 1.
-RESTORE DATABASE successfully processed 514 pages in 0.143 seconds (28.053 MB/sec).
-Changed database context to 'Koskina02_bikes_recovery_d0beada9'.
+16.0.1000.6
+Backup file: Velosipedy_test_563f7b36_21388761.bak
+Обработано 584 страниц для базы данных "Velosipedy_test_563f7b36", файл "Velosipedy_test_563f7b36" для файла 1.
+Обработано 2 страниц для базы данных "Velosipedy_test_563f7b36", файл "Velosipedy_test_563f7b36_log" для файла 1.
+BACKUP DATABASE успешно обработал 586 страниц за 0.017 секунд (269.071 MБ/сек).
+Резервный набор данных для файла 1 правильный.
+Обработано 584 страниц для базы данных "Velosipedy_test_563f7b36_recovery_13d6ea9b", файл "Velosipedy_test_563f7b36" для файла 1.
+Обработано 2 страниц для базы данных "Velosipedy_test_563f7b36_recovery_13d6ea9b", файл "Velosipedy_test_563f7b36_log" для файла 1.
+RESTORE DATABASE успешно обработал 586 страниц за 0.009 секунд (508.246 MБ/сек).
+Контекст базы данных изменен на "Velosipedy_test_563f7b36_recovery_13d6ea9b".
 Restored_database Trusted_foreign_keys
 ----------------- --------------------
-Koskina02_bikes_recovery_d0beada9 10
+Velosipedy_test_563f7b36_recovery_13d6ea9b 11
 Products Users Orders OrderItems PickupPoints
 -------- ----- ------ ---------- ------------
 10 10 10 20 36
-PASS: DBCC CHECKDB and bidirectional EXCEPT for all 11 restored tables.
-Changed database context to 'master'.
+PASS: DBCC CHECKDB and bidirectional EXCEPT for all 12 restored tables.
+Контекст базы данных изменен на "master".

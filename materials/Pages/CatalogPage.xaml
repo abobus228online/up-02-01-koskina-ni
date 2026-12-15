@@ -1,0 +1,37 @@
+﻿<local:ShopPage x:Class="TradePractice.CatalogPage" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:TradePractice" Language="ru-RU"
+    FontFamily="{StaticResource AppFont}" FontSize="14" Foreground="{StaticResource Ink}">
+    <DockPanel x:Name="catalogPanel">
+        <StackPanel x:Name="tools" DockPanel.Dock="Top">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Button Content="Заказы" Click="Orders_Click"/>
+                <StackPanel x:Name="productActions" Orientation="Horizontal">
+                    <Button Content="Добавить товар" Click="AddProduct_Click" Style="{StaticResource PrimaryButton}"/>
+                    <Button Content="Редактировать" Click="EditProduct_Click"/>
+                    <Button Content="Удалить" Click="DeleteProduct_Click"/>
+                </StackPanel>
+            </StackPanel>
+            <WrapPanel Margin="0,0,0,10">
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Поиск по каталогу" FontWeight="Bold" Margin="0,0,0,4"/>
+                    <TextBox x:Name="search" Width="265" MaxLength="260" AutomationProperties.Name="Поиск по каталогу"
+                             TextChanged="FiltersChanged"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock x:Name="filterLabel" FontWeight="Bold" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="filter" Width="195" SelectionChanged="FiltersChanged"
+                              AutomationProperties.Name="{Binding Text, ElementName=filterLabel}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Сортировка" FontWeight="Bold" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="sorter" Width="160" AutomationProperties.Name="Сортировка" SelectionChanged="FiltersChanged"/>
+                </StackPanel>
+            </WrapPanel>
+        </StackPanel>
+        <TextBlock x:Name="count" DockPanel.Dock="Top" Margin="0,0,0,7"/>
+        <ListBox x:Name="catalog" AutomationProperties.Name="Товары" Style="{StaticResource Cards}"
+                 ItemTemplate="{StaticResource ProductCard}" MouseDoubleClick="OpenItem" KeyDown="ItemKeyDown"/>
+    </DockPanel>
+</local:ShopPage>
