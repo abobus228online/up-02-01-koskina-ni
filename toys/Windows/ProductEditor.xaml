@@ -1,0 +1,64 @@
+﻿<local:EditWindow x:Class="TradePractice.ProductEditor" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:TradePractice"
+    Style="{StaticResource {x:Type Window}}" WindowStartupLocation="CenterOwner"
+    Width="710" MinWidth="530" MinHeight="500" ShowInTaskbar="False">
+    <Grid Background="{StaticResource Canvas}">
+        <DockPanel Margin="22,14,22,15">
+            <TextBlock DockPanel.Dock="Top" x:Name="heading" FontSize="23" FontWeight="Bold" Margin="0,0,0,10"/>
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button Content="Сохранить" Style="{StaticResource PrimaryButton}" Click="Save_Click" IsDefault="True"/>
+                <Button Content="Назад" IsCancel="True"/>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <DockPanel Margin="0,0,8,6">
+                        <TextBlock Text="Артикул" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="article" AutomationProperties.Name="Артикул" MaxLength="20"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,8,6">
+                        <TextBlock Text="Наименование" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="name" AutomationProperties.Name="Наименование" MaxLength="255"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,8,6">
+                        <TextBlock Text="Категория" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="category" AutomationProperties.Name="Категория" Style="{StaticResource Lookup}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,8,6">
+                        <TextBlock Text="Описание" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="description" AutomationProperties.Name="Описание" AcceptsReturn="True" TextWrapping="Wrap" Height="60" VerticalScrollBarVisibility="Auto"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,8,6">
+                        <TextBlock Text="Производитель" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="manufacturer" AutomationProperties.Name="Производитель" Style="{StaticResource Lookup}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,8,6">
+                        <TextBlock Text="Поставщик" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="supplier" AutomationProperties.Name="Поставщик" Style="{StaticResource Lookup}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,8,6">
+                        <TextBlock Text="Цена, ₽" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="price" AutomationProperties.Name="Цена, ₽" MaxLength="15"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,8,6">
+                        <TextBlock Text="Единица измерения" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="unit" AutomationProperties.Name="Единица измерения" Style="{StaticResource Lookup}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,8,6">
+                        <TextBlock Text="Количество на складе" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="stock" AutomationProperties.Name="Количество на складе" MaxLength="10"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,8,6">
+                        <TextBlock Text="Скидка, %" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="discount" AutomationProperties.Name="Скидка, %" MaxLength="3"/>
+                    </DockPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Image x:Name="image" Width="140" Height="93" Margin="0,0,12,0"/>
+                        <Button Content="Выбрать фото" Click="ChoosePhoto_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Grid>
+</local:EditWindow>
