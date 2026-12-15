@@ -1,5 +1,124 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
   <PropertyGroup>
-    <DefineConstants>$(DefineConstants);BIKES</DefineConstants>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{4102F711-82F0-4802-A89C-73825A337341}</ProjectGuid>
+    <ProjectTypeGuids>{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>TradePractice</RootNamespace>
+    <AssemblyName>bikes</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <ApplicationIcon>images\icon.ico</ApplicationIcon>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <DebugType>pdbonly</DebugType>
+    <DefineConstants>TRACE</DefineConstants>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <PackageReference Include="EntityFramework" Version="6.5.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="Model.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Model.edmx.diagram">
+      <DependentUpon>Model.edmx</DependentUpon>
+    </None>
+    <Compile Include="Model.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model.edmx</DependentUpon>
+    </Compile>
+    <Content Include="Model.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model.edmx</DependentUpon>
+      <LastGenOutput>Model.cs</LastGenOutput>
+    </Content>
+    <Compile Include="Model.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Content Include="Model.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model.edmx</DependentUpon>
+      <LastGenOutput>Model.Context.cs</LastGenOutput>
+    </Content>
+    <Compile Include="Model.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserRole.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="Account.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="Category.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="Manufacturer.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="Supplier.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="Unit.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="CatalogProduct.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="City.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="PickupPoint.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="OrderStatus.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="Order.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <Compile Include="PurchaseLine.cs"><DependentUpon>Model.tt</DependentUpon></Compile>
+    <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
+    <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
+    <Page Include="MainWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="MainWindow.xaml.cs"><DependentUpon>MainWindow.xaml</DependentUpon></Compile>
+    <Compile Include="Models\Entities.cs" />
+    <Compile Include="Models\Session.cs" />
+    <Compile Include="Models\ShopModels.cs" />
+    <Page Include="Pages\AuthPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="Pages\AuthPage.xaml.cs"><DependentUpon>AuthPage.xaml</DependentUpon></Compile>
+    <Page Include="Pages\CatalogPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="Pages\CatalogPage.xaml.cs"><DependentUpon>CatalogPage.xaml</DependentUpon></Compile>
+    <Page Include="Pages\OrdersPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="Pages\OrdersPage.xaml.cs"><DependentUpon>OrdersPage.xaml</DependentUpon></Compile>
+    <Compile Include="Pages\ShopPage.cs" />
+    <Compile Include="Services\Dialogs.cs" Condition="'$(PracticeTest)' != 'true'" />
+    <Compile Include="Services\Store.cs" />
+    <Compile Include="Services\Ui.cs" />
+    <Compile Include="Services\Variant.cs" />
+    <Page Include="Styles\Cards.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Styles\Theme.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="Windows\EditWindow.cs" />
+    <Page Include="Windows\OrderEditor.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="Windows\OrderEditor.xaml.cs"><DependentUpon>OrderEditor.xaml</DependentUpon></Compile>
+    <Page Include="Windows\ProductEditor.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Compile Include="Windows\ProductEditor.xaml.cs"><DependentUpon>ProductEditor.xaml</DependentUpon></Compile>
+    <Content Include="images\*.*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+  </ItemGroup>
+  <ItemGroup Condition="'$(PracticeTest)' == 'true'">
+    <Reference Include="System.Web.Extensions" />
+    <Compile Include="..\tests\PracticeTest.cs"><Link>PracticeTest.cs</Link></Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

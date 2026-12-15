@@ -1,18 +1,24 @@
-﻿param([string]$Server = '(localdb)\UP0201')
+﻿param(
+    [string]$Server = '.\SQLEXPRESS',
+    [ValidatePattern('^[A-Za-z0-9_]{0,32}$')]
+    [string]$DatabaseSuffix = ''
+)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $env:SQLCMDPASSWORD = $null
-$database = 'UP0201_bikes'
+$database = 'Velosipedy' + $DatabaseSuffix
 $recovered = $database + '_recovery_' + [guid]::NewGuid().ToString('N').Substring(0,8)
 $folder = Join-Path $root 'bikes/docs'
-$backup = (Join-Path $folder 'user.bak').Replace("'","''")
+$backupName = $database + '_' + [guid]::NewGuid().ToString('N').Substring(0,8) + '.bak'
 $log = Join-Path $folder 'РКБД Коскина.txt'
 $temp = Join-Path ([IO.Path]::GetTempPath()) ($recovered + '.sql')
 $sql = @"
 SET NOCOUNT ON;
 SELECT CAST(SERVERPROPERTY('ProductVersion') AS varchar(30)) AS SQL_Server_version;
-BACKUP DATABASE [$database] TO DISK = N'$backup' WITH INIT, COPY_ONLY, CHECKSUM;
-RESTORE VERIFYONLY FROM DISK = N'$backup' WITH CHECKSUM;
+DECLARE @backup nvarchar(4000) = CAST(SERVERPROPERTY('InstanceDefaultBackupPath') AS nvarchar(3800)) + N'\$backupName';
+PRINT 'Backup file: $backupName';
+BACKUP DATABASE [$database] TO DISK = @backup WITH COPY_ONLY, CHECKSUM;
+RESTORE VERIFYONLY FROM DISK = @backup WITH CHECKSUM;
 DECLARE @data nvarchar(500), @log nvarchar(500);
 SELECT @data=name FROM sys.master_files WHERE database_id=DB_ID('$database') AND type=0;
 SELECT @log=name FROM sys.master_files WHERE database_id=DB_ID('$database') AND type=1;
@@ -20,20 +26,20 @@ DECLARE @dir nvarchar(1000)=CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS nv
 DECLARE @ldir nvarchar(1000)=CAST(SERVERPROPERTY('InstanceDefaultLogPath') AS nvarchar(1000));
 SET @dir += N'$recovered.mdf';
 SET @ldir += N'$recovered.ldf';
-RESTORE DATABASE [$recovered] FROM DISK=N'$backup' WITH CHECKSUM, MOVE @data TO @dir, MOVE @log TO @ldir;
+RESTORE DATABASE [$recovered] FROM DISK=@backup WITH CHECKSUM, MOVE @data TO @dir, MOVE @log TO @ldir;
 GO
 DBCC CHECKDB ([$recovered]) WITH NO_INFOMSGS;
 GO
 USE [$recovered];
 GO
-IF (SELECT COUNT(*) FROM sys.foreign_keys WHERE is_disabled=0 AND is_not_trusted=0) <> 10
+IF (SELECT COUNT(*) FROM sys.foreign_keys WHERE is_disabled=0 AND is_not_trusted=0) <> 11
 THROW 50011, 'Unexpected foreign key count.', 1;
 SELECT DB_NAME() AS Restored_database, COUNT(*) AS Trusted_foreign_keys FROM sys.foreign_keys;
-SELECT (SELECT COUNT(*) FROM dbo.Products) AS Products, (SELECT COUNT(*) FROM dbo.Users) AS Users,
- (SELECT COUNT(*) FROM dbo.Orders) AS Orders, (SELECT COUNT(*) FROM dbo.OrderItems) AS OrderItems,
- (SELECT COUNT(*) FROM dbo.PickupPoints) AS PickupPoints;
+SELECT (SELECT COUNT(*) FROM dbo.[Product]) AS Products, (SELECT COUNT(*) FROM dbo.[User]) AS Users,
+ (SELECT COUNT(*) FROM dbo.[Order]) AS Orders, (SELECT COUNT(*) FROM dbo.[OrderItem]) AS OrderItems,
+ (SELECT COUNT(*) FROM dbo.[PickupPoint]) AS PickupPoints;
 "@
-foreach ($table in 'Roles','Users','Categories','Manufacturers','Suppliers','Units','Products','PickupPoints','OrderStatuses','Orders','OrderItems') {
+foreach ($table in 'Role','User','Category','Manufacturer','Supplier','Unit','Product','City','PickupPoint','OrderStatus','Order','OrderItem') {
     $sql += @"
 
 IF EXISTS(SELECT * FROM dbo.[$table] EXCEPT SELECT * FROM [$database].dbo.[$table])
@@ -43,13 +49,13 @@ IF EXISTS(SELECT * FROM dbo.[$table] EXCEPT SELECT * FROM [$database].dbo.[$tabl
 }
 $sql += @"
 
-PRINT 'PASS: DBCC CHECKDB and bidirectional EXCEPT for all 11 restored tables.';
+PRINT 'PASS: DBCC CHECKDB and bidirectional EXCEPT for all 12 restored tables.';
 USE master;
 DROP DATABASE [$recovered];
 "@
 try {
     [IO.File]::WriteAllText($temp,$sql,[Text.UTF8Encoding]::new($true))
-    & sqlcmd -S $Server -E -b -f 65001 -W -i $temp -o $log
+    & sqlcmd -S $Server -E -b -f 65001 -W -w 512 -i $temp -o $log
     if ($LASTEXITCODE) { Get-Content $log; throw "Backup or restore failed for $database." }
 } finally {
     Remove-Item -LiteralPath $temp
