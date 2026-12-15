@@ -1,0 +1,46 @@
+﻿<#@ template language="C#" hostspecific="true" #>
+<#@ output extension=".cs" encoding="utf-8" #>
+<#@ assembly name="System.Core" #>
+<#@ assembly name="System.Xml" #>
+<#@ assembly name="System.Xml.Linq" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Xml.Linq" #>
+<#@ import namespace="System.Text" #>
+<#
+var path = Host.ResolvePath("Model.edmx");
+XNamespace edm = "http://schemas.microsoft.com/ado/2009/11/edm";
+var schema = XDocument.Load(path).Descendants(edm + "Schema").Single();
+var container = schema.Element(edm + "EntityContainer");
+var name = (string)container.Attribute("Name");
+#>
+using System.Data.Entity;
+using System.Data.Entity.Infrastructure;
+
+namespace TradePractice
+{
+    public partial class <#= name #> : DbContext
+    {
+        public <#= name #>() : base("name=<#= name #>")
+        {
+            ConfigureConnection();
+        }
+
+        partial void ConfigureConnection();
+
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+            throw new UnintentionalCodeFirstException();
+        }
+
+<#
+foreach (var set in container.Elements(edm + "EntitySet"))
+{
+    var entity = set.Attribute("EntityType").Value.Split('.').Last();
+#>
+        public virtual DbSet<<#= entity #>> <#= set.Attribute("Name").Value #> { get; set; } = null!;
+<#
+}
+#>
+    }
+}
